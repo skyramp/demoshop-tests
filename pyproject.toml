@@ -1,0 +1,24 @@
+# Test harness for the Demo Shop API tests (tests/python/*_test.py).
+# Not a distributable package: `pip install .` only installs the test dependencies.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "demoshop-tests"
+version = "0.0.0"
+description = "Skyramp-generated API tests for the Demo Shop backend."
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+  "skyramp==1.3.57",
+  "pytest==9.1.1",
+]
+
+[tool.setuptools]
+py-modules = []
+
+[tool.pytest.ini_options]
+# Generated tests are named *_test.py; pytest only finds test_*.py by default.
+testpaths = ["tests/python"]
+python_files = ["*_test.py", "test_*.py"]
